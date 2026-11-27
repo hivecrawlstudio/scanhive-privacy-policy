@@ -69,12 +69,13 @@
 
   <div class="wrap">
     <div class="card">
-      <p class="meta"><strong>Effective date:</strong> June 14, 2026 &nbsp;·&nbsp; <strong>Last updated:</strong> June 14, 2026</p>
+      <p class="meta"><strong>Effective date:</strong> November 27, 2026 &nbsp;·&nbsp; <strong>Last updated:</strong> November 27, 2026</p>
 
       <div class="note">
-        <strong>The short version:</strong> ScanHive works entirely on your device.
-        We do not collect, sell, or transmit your personal data. Your scan history
-        stays on your phone — we never see it.
+        <strong>The short version:</strong> ScanHive works on your device. We have no accounts,
+        no servers, no ads and no analytics, and we never see your scans. The App goes online only
+        when you ask it to, such as looking up a product or opening a link, and then sends only the
+        code or link you chose.
       </div>
 
       <h2>1. Introduction</h2>
@@ -86,80 +87,128 @@
 
       <h2>2. Information We Collect</h2>
       <p>
-        We do <strong>not</strong> collect, store, or share any personally identifiable
-        information on our servers. We do not operate accounts, logins, or cloud sync.
-        The App has <span class="pill">no analytics</span>, <span class="pill">no ads</span>,
-        and <span class="pill">no third-party trackers</span>.
+        We do <strong>not</strong> collect, receive or store any personal information on our own
+        servers. We have no accounts, logins or cloud sync of our own. The App contains
+        <span class="pill">no ads</span>, <span class="pill">no analytics SDKs</span> and
+        <span class="pill">no third-party trackers</span>.
       </p>
-      <p>All data the App creates is stored <strong>locally on your device</strong>, including:</p>
+      <p>The App stores the following <strong>only on your device</strong>:</p>
       <ul>
-        <li><strong>Scan history</strong> — the content of QR codes and barcodes you scan or generate, with timestamps and categories you assign.</li>
-        <li><strong>App settings</strong> — your preferences such as scan mode, theme, and color.</li>
+        <li><strong>Scan history</strong>: the content of codes you scan, their format, time, categories, favorites and notes.</li>
+        <li><strong>Codes you create</strong>: their content, colors and any logo image you add.</li>
+        <li><strong>Recently deleted items</strong>: kept until you restore them, empty the bin, or your chosen auto-delete period passes.</li>
+        <li><strong>Product lookup cache</strong>: product or book details (such as name, brand and image) from lookups you ran, so repeat lookups work offline.</li>
+        <li><strong>Settings</strong>: your preferences such as scan mode, theme, accent color, language, search engine and History lock.</li>
       </ul>
-      <p>This data never leaves your device unless <em>you</em> choose to export or share it.</p>
 
       <h2>3. Permissions We Use</h2>
       <table class="perm">
-        <tr><th>Camera</th><td>To scan QR codes and barcodes in real time. Camera frames are processed on-device and are never recorded, stored, or uploaded.</td></tr>
-        <tr><th>Photos / Media</th><td>So you can scan a code from an image already in your gallery. Selected images are read on-device only and are not uploaded.</td></tr>
-        <tr><th>Internet</th><td>Used only to open links <em>you</em> tap (for example, opening a scanned URL or running a product price search) in your browser. The App itself does not send your scan data anywhere.</td></tr>
-        <tr><th>Wi-Fi state</th><td>To let you connect to a Wi-Fi network encoded in a scanned Wi-Fi QR code.</td></tr>
-        <tr><th>Vibration</th><td>To provide haptic feedback when a code is detected.</td></tr>
+        <tr><th>Camera</th><td>To scan codes in real time. Camera frames are processed on your device and are never recorded, stored or uploaded.</td></tr>
+        <tr><th>Internet</th><td>Used only for actions you start: product and book lookups, checking where a short link leads, and opening links. See section 5.</td></tr>
+        <tr><th>Wi-Fi state</th><td>To connect you to the network in a Wi-Fi QR code when you tap Connect.</td></tr>
+        <tr><th>Storage (Android 9 and older only)</th><td>To save code images to your Pictures folder on older Android versions. Newer versions need no storage permission.</td></tr>
+        <tr><th>Vibration</th><td>For haptic feedback when a code is detected.</td></tr>
+        <tr><th>Biometrics (optional)</th><td>If you turn on History lock, Android checks your fingerprint, face or screen lock. The App never receives or stores biometric data.</td></tr>
       </table>
-
-      <h2>4. How Your Data Is Used</h2>
       <p>
-        On-device data is used solely to provide App features — showing your history,
-        grouping scans by category, displaying dashboard statistics, and generating codes.
-        We have no access to it.
+        To scan a code from a picture, the App uses Android’s photo picker, so it sees only the image
+        you pick. Images are read on your device and never uploaded. The App does not ask for access
+        to your contacts, calendar, location or microphone. When you add a scanned contact or event,
+        the App opens your Contacts or Calendar app with the details filled in, and you decide whether to save it.
       </p>
 
-      <h2>5. Sharing &amp; Exporting</h2>
+      <h2>4. How Codes Are Read</h2>
       <p>
-        You are in full control. The App lets you export your history to a
-        <strong>CSV file</strong> or share an individual code via Android’s share sheet.
-        When you do this, the destination (e.g. a file, email, or another app you choose)
-        is handled by you and the receiving app, not by us.
+        Codes are decoded on your device by Google ML Kit Barcode Scanning and the open-source
+        ZXing and zxing-cpp libraries. The content of your scans is not sent to Google or anyone
+        else. Google states that ML Kit may contact Google servers for things like bug fixes and
+        model updates, and may send Google metrics about the performance and use of the scanning
+        feature. These metrics do not include the content of your codes or images. Google handles
+        them under the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.
       </p>
 
-      <h2>6. Third-Party Services</h2>
+      <h2>5. Online Features You Start</h2>
+      <p>The App sends data over the internet only when you tap one of these:</p>
+      <ul>
+        <li>
+          <strong>Product and book lookup.</strong> When you tap Look up, only the barcode number is
+          sent to free public databases: Open Food Facts, Open Beauty Facts, Open Products Facts,
+          UPCitemdb and, for ISBN books, Open Library. Like any website, these services also see your
+          IP address and a request header naming the App and its version. Their own privacy policies apply.
+        </li>
+        <li>
+          <strong>Link check.</strong> When you ask the App where a short link leads, it contacts
+          that link’s servers to follow its redirects, without loading the page. The look-alike and
+          phishing warnings themselves are worked out on your device.
+        </li>
+        <li>
+          <strong>Opening links, web search and maps.</strong> Opening a link, searching for a code
+          with the search engine you picked (such as Google, Bing, DuckDuckGo, Brave, Ecosia or
+          Startpage) or showing a location in Google Maps hands the request to your browser or that
+          app. Their privacy policies apply from then on, not this one.
+        </li>
+      </ul>
+
+      <h2>6. Google Play Services</h2>
+      <ul>
+        <li>
+          <strong>Ratings.</strong> The App may show Google Play’s in-app review prompt. Google
+          handles your rating and review, and we never learn who left it.
+        </li>
+        <li>
+          <strong>Purchases.</strong> If the App offers an optional purchase such as ScanHive Pro,
+          Google Play handles the payment. We never see your card or payment details. The App only
+          receives confirmation from Google Play that the purchase is valid, so it can unlock the
+          features you bought.
+        </li>
+      </ul>
+
+      <h2>7. Backups, Sharing and Exporting</h2>
       <p>
-        The App does not integrate advertising, analytics, or tracking SDKs. When you tap an
-        external link (such as a scanned website or a price search), that website and your
-        browser are governed by their own privacy policies, not this one.
+        <strong>Android backup.</strong> If Android backup is on for your device, Android may include
+        the App’s history, created codes, logos and settings in your device backup in your Google
+        account, and may copy them to a new phone. Your device settings control this, Google handles
+        it, and we can never access it.
+      </p>
+      <p>
+        <strong>Your own exports.</strong> You can export your history as a CSV or Excel file, save a
+        backup file, share a code or image through Android’s share sheet, or copy a code to the
+        clipboard. These go only where you send them, and the receiving app handles them from then on.
+        Restoring a backup or importing a CSV file reads only the file you pick.
       </p>
 
-      <h2>7. Data Retention &amp; Deletion</h2>
+      <h2>8. Data Retention and Deletion</h2>
       <p>
-        Your scan history remains on your device until you delete it. You can remove individual
-        entries or clear all history from within the App at any time. Uninstalling the App
-        permanently deletes all data it created on your device.
+        Your data stays on your device until you delete it. You can delete single scans, clear your
+        history, empty Recently deleted, or set History to auto-delete old scans. Uninstalling the App
+        deletes everything it stored on your device. Files you exported or shared, and Android device
+        backups, remain until you delete them.
       </p>
 
-      <h2>8. Data Security</h2>
+      <h2>9. Data Security</h2>
       <p>
-        Because your data stays on your device, its security is tied to your device’s own
-        protections (screen lock, encryption, etc.). We recommend keeping your device secured
-        and up to date.
+        Because your data stays on your device, your device’s own protections, such as its screen lock
+        and encryption, keep it safe. You can also turn on History lock in the App. All lookups the App
+        makes use encrypted HTTPS connections.
       </p>
 
-      <h2>9. Children’s Privacy</h2>
+      <h2>10. Children’s Privacy</h2>
       <p>
-        The App does not knowingly collect personal information from anyone, including children
-        under 13. Since no data is collected by us, the App is safe for general audiences.
+        The App is for a general audience. We do not knowingly collect personal information from
+        anyone, including children under 13, and the App collects none for us.
       </p>
 
-      <h2>10. Changes to This Policy</h2>
+      <h2>11. Changes to This Policy</h2>
       <p>
-        We may update this Privacy Policy from time to time. Changes will be posted on this page
-        with a revised “Last updated” date. Continued use of the App after changes constitutes
-        acceptance of the updated policy.
+        We may update this Privacy Policy from time to time, for example when the App gains new
+        features. Changes will be posted on this page with a new “Last updated” date. Continued use of
+        the App after changes means you accept the updated policy.
       </p>
 
-      <h2>11. Contact Us</h2>
+      <h2>12. Contact Us</h2>
       <p>
         If you have questions about this Privacy Policy, contact us at:<br/>
-        <a href="mailto:hivecrawlstudio@gmail.com">hivecrawlstudio@gmail.com</a>
+        <a href="mailto:contact@hivecrawlstudio.com">contact@hivecrawlstudio.com</a>
       </p>
     </div>
   </div>
